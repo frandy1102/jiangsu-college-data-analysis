@@ -1,0 +1,10 @@
+{
+  "processed_at": "2026-12-02T11:22:01.293274+08:00",
+  "review_original_sha256": "f2c236c4d289f2ade4299180811353c37ccb717944f91cec921c5f9a2f0781f1",
+  "candidate_count": 16,
+  "decision_counts": {
+    "通过": 16
+  },
+  "approved_base_mapping_count": 16,
+  "note": "人工通过的是基础专业目录候选映射；未验证合作办学项目的实际专业代码，也未证明2025年开设或招生。清洗表和数据库未修改。"
+}

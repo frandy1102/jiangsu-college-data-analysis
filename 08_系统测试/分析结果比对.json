@@ -1,0 +1,50 @@
+{
+  "分析1_全国高校区域分布.csv": {
+    "same_bytes": true,
+    "same_statistics": true,
+    "old_sha256": "e2f15bfcad7f2fa0f01647451b307a0ecd6165c82cd8b90a581c41cc2fabc55e",
+    "new_sha256": "e2f15bfcad7f2fa0f01647451b307a0ecd6165c82cd8b90a581c41cc2fabc55e"
+  },
+  "分析2_江苏设区市专业设置.csv": {
+    "same_bytes": true,
+    "same_statistics": true,
+    "old_sha256": "3b9c7d66f64fe8d89c8e3c4f34dc6e5ec12e987e30912b2ccd8866675f0d6b4c",
+    "new_sha256": "3b9c7d66f64fe8d89c8e3c4f34dc6e5ec12e987e30912b2ccd8866675f0d6b4c"
+  },
+  "分析2b_各市学科门类矩阵.csv": {
+    "same_bytes": true,
+    "same_statistics": true,
+    "old_sha256": "9c6a6a6b18ad7e73f6a04213fb650515ca01926911bbc016302b31347e16b890",
+    "new_sha256": "9c6a6a6b18ad7e73f6a04213fb650515ca01926911bbc016302b31347e16b890"
+  },
+  "分析3_学科门类分布.csv": {
+    "same_bytes": false,
+    "same_statistics": true,
+    "old_sha256": "3fb56497bf4cca4c497aead64062be2b065748101399d5ed318e3f239404b68f",
+    "new_sha256": "b09d887283b4536ab74d0c78fcd04650b82c86d02aadf65bad4bb05a4a463f01"
+  },
+  "分析4_开设高校最多专业.csv": {
+    "same_bytes": false,
+    "same_statistics": true,
+    "old_sha256": "e7714907e98c3b4621efe2a6111881b3e6e573b38eed6041900cd52dd70d4a5f",
+    "new_sha256": "1b0d073a2ead35e0b807fa44e99b772675049e6bf89cced8ac5efe61c8db8cff"
+  },
+  "分析5_院校类型差异.csv": {
+    "same_bytes": false,
+    "same_statistics": true,
+    "old_sha256": "b9257721f88e46a36d51108ed7f2def832f35b1d2d96647171ae43298c014c5d",
+    "new_sha256": "be9505bbe6b1a649de3a1c4cce52f3a473f688824731924ad800be7f873f0d89"
+  },
+  "分析6_重点专业区域分布_明细.csv": {
+    "same_bytes": true,
+    "same_statistics": true,
+    "old_sha256": "b557fb8a981211916102e4ce49db867f3fe3d1bde32880eb80e19d9b733163fe",
+    "new_sha256": "b557fb8a981211916102e4ce49db867f3fe3d1bde32880eb80e19d9b733163fe"
+  },
+  "分析6b_重点专业城市矩阵.csv": {
+    "same_bytes": true,
+    "same_statistics": true,
+    "old_sha256": "b92a4a99dcc77cffc803e5304809b4256bc328a38b635227ab23716a908ced1d",
+    "new_sha256": "b92a4a99dcc77cffc803e5304809b4256bc328a38b635227ab23716a908ced1d"
+  }
+}

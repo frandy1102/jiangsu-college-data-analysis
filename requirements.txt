@@ -1,0 +1,10 @@
+# 本次核验使用的原项目 Python 3.11 环境；展示依赖
+pandas==3.1.2
+numpy==2.4.6
+matplotlib==3.11.2
+streamlit==1.67.0
+altair==6.3.0
+# 数据库及采集用；离线查看不需要浏览器采集和数据库服务
+PyMySQL==1.2.4
+playwright==1.65.2
+pdfplumber==0.11.11

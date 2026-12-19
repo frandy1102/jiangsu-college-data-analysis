@@ -1,0 +1,26 @@
+{
+  "processed_at": "2026-12-02T11:22:01.294277+08:00",
+  "review_original_sha256": "7e189a1ff8896c0d6ad325ca437fc0e2039743dc4ee947e52b786d32e3f0b165",
+  "sample_rows": 30,
+  "page_school_major_consistency": {
+    "verified_count": 30,
+    "correct_count": 30,
+    "unconfirmed_count": 0,
+    "not_applicable_count": 0,
+    "blank_count": 0,
+    "accuracy": 1.0
+  },
+  "catalog_code_consistency": {
+    "verified_count": 28,
+    "correct_count": 28,
+    "unconfirmed_count": 0,
+    "not_applicable_count": 2,
+    "blank_count": 0,
+    "accuracy": 1.0
+  },
+  "year_basis_counts": {
+    "待核实：2025为学生声明，页面未证明当年开设或招生": 30
+  },
+  "reviewer_count": 30,
+  "note": "页面与代码准确率仅针对本次人工填写的有效抽样记录；不适用项不计入代码准确率分母，年份仍为待核实。"
+}

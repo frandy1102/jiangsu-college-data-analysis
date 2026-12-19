@@ -1,0 +1,28 @@
+# Python 虚拟环境
+.venv/
+.venv1/
+.venv_back/
+venv/
+
+# PyCharm 配置
+.idea/
+.idea_back/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 环境变量及敏感配置
+.env
+.env.*
+.streamlit/secrets.toml
+
+# 系统文件
+Thumbs.db
+.DS_Store
+
+# 日志及临时文件
+*.log
+~$*
+# 爬虫原始网页缓存
+*.html.gz

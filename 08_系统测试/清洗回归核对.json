@@ -1,0 +1,52 @@
+{
+  "majors_clean.csv": {
+    "baseline_sha256": "623dea3f9002b6cbd225bf121e80e0a371057566aa73d10788d049c3771781ec",
+    "kettle_sha256": "2611f7ee6fd0b3312b2869b4b09de7fededc6b81d9c2ff027ef659d5e1179da5",
+    "rows_old": 840,
+    "rows_new": 840,
+    "common_columns": 17,
+    "added_columns": [],
+    "cell_changes": {}
+  },
+  "school_major_clean.csv": {
+    "baseline_sha256": "e624b88bf5fdbe2ed4c2019aee9d74c0975b80ef2c83371c7e0e7a2db104e4a4",
+    "kettle_sha256": "6ee4b27e2ee0b3dd5b0497a48302f9f2b89727d97dc4b7733edab11b4494be9e",
+    "rows_old": 3347,
+    "rows_new": 3347,
+    "common_columns": 18,
+    "added_columns": [],
+    "cell_changes": {}
+  },
+  "school_major_分析视图.csv": {
+    "baseline_sha256": "159ed1193835fef28f2b41014acf21034c09a4a562fe81b69ac1cd7bf1d34b8e",
+    "kettle_sha256": "986d5a3087ca0198dfb0a4e7ed136e098711ff888c9523228af1e5446078f533",
+    "rows_old": 3001,
+    "rows_new": 3001,
+    "common_columns": 18,
+    "added_columns": [
+      "city_short",
+      "discipline",
+      "major_category",
+      "source_title"
+    ],
+    "cell_changes": {}
+  },
+  "schools_clean.csv": {
+    "baseline_sha256": "370fe32f732db3a11e000af36dfab860d875f244fcacf8bb34c34620f97a8de9",
+    "kettle_sha256": "dff9a16714a7a1f749ce0f398f264b639b7afd9585381142c4417781a27a41d6",
+    "rows_old": 84,
+    "rows_new": 84,
+    "common_columns": 12,
+    "added_columns": [],
+    "cell_changes": {}
+  },
+  "sources_clean.csv": {
+    "baseline_sha256": "4de124017e6ca0f65d68ed750c1c8f54a720793bce98a45caa925ded3c900bda",
+    "kettle_sha256": "3ba327dae53b985b53bd0ebc81c9ad2c8df82deaf424fe23850d14563a032cca",
+    "rows_old": 312,
+    "rows_new": 312,
+    "common_columns": 11,
+    "added_columns": [],
+    "cell_changes": {}
+  }
+}
