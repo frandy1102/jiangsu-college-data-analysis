@@ -26,3 +26,5 @@ Thumbs.db
 ~$*
 # 爬虫原始网页缓存
 *.html.gz
+!.env.local.example
+browser_state.json

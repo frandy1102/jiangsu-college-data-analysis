@@ -1,0 +1,64 @@
+{
+  "queries": {
+    "tables": "SELECT (SELECT COUNT(*) FROM schools), (SELECT COUNT(*) FROM majors), (SELECT COUNT(*) FROM sources), (SELECT COUNT(*) FROM school_major)",
+    "ready": "SELECT COUNT(*) FROM school_major WHERE analysis_ready=1",
+    "join_school": "SELECT COUNT(*) FROM school_major a INNER JOIN schools s ON a.moe_school_id=s.moe_school_id",
+    "join_major": "SELECT COUNT(*) FROM school_major a INNER JOIN majors m ON a.catalog_major_code=m.major_code",
+    "join_source": "SELECT COUNT(*) FROM school_major a INNER JOIN sources s ON a.source_hash=s.source_hash",
+    "sample": "SELECT a.school_name, a.major_name, a.major_code, s.province, m.discipline FROM school_major a JOIN schools s ON a.moe_school_id=s.moe_school_id JOIN majors m ON a.catalog_major_code=m.major_code WHERE a.analysis_ready=1 ORDER BY a.relation_id LIMIT 3"
+  },
+  "results": {
+    "tables": [
+      [
+        84,
+        840,
+        312,
+        3347
+      ]
+    ],
+    "ready": [
+      [
+        3001
+      ]
+    ],
+    "join_school": [
+      [
+        3303
+      ]
+    ],
+    "join_major": [
+      [
+        3090
+      ]
+    ],
+    "join_source": [
+      [
+        3347
+      ]
+    ],
+    "sample": [
+      [
+        "南京大学",
+        "哲学",
+        "010101",
+        "江苏省",
+        "哲学"
+      ],
+      [
+        "南京大学",
+        "法学",
+        "030101K",
+        "江苏省",
+        "法学"
+      ],
+      [
+        "南京大学",
+        "汉语言文学",
+        "050101",
+        "江苏省",
+        "文学"
+      ]
+    ]
+  },
+  "passed": true
+}

@@ -1,0 +1,21 @@
+{
+  "rows": {
+    "schools": 84,
+    "majors": 840,
+    "sources": 312,
+    "school_major": 3347
+  },
+  "school_primary_keys_unique": true,
+  "major_primary_keys_unique": true,
+  "source_urls_unique": true,
+  "relation_business_keys_unique": true,
+  "source_fk_unmatched": 0,
+  "school_fk_matched": 3303,
+  "major_fk_matched": 3090,
+  "null_fk_preserved": {
+    "school": 44,
+    "major": 257
+  },
+  "ready_rows": 3001,
+  "passed": true
+}

@@ -1,0 +1,4 @@
+*.csv -text
+*.geojson -text
+*.png binary
+*.pdf binary

@@ -1,0 +1,1930 @@
+<?xml version='1.0' encoding='utf-8'?>
+<transformation>
+  <info>
+    <name>江苏高校专业数据集成与清洗</name>
+    <description>四表规范化、三键关联、全量保留与分析视图分流</description>
+    <trans_type>Normal</trans_type>
+  </info>
+  <order>
+    <hop>
+      <from>学校规范</from>
+      <to>学校查找</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>关联键规范</from>
+      <to>学校查找</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>专业规范</from>
+      <to>专业查找</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>学校查找</from>
+      <to>专业查找</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>来源规范</from>
+      <to>来源查找</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>专业查找</from>
+      <to>来源查找</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>关联表输入</from>
+      <to>关联键规范</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>学校表输入</from>
+      <to>学校规范</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>专业表输入</from>
+      <to>专业规范</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>来源表输入</from>
+      <to>来源规范</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>学校规范</from>
+      <to>学校清洗表</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>专业规范</from>
+      <to>专业清洗表</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>来源规范</from>
+      <to>来源清洗表</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>来源查找</from>
+      <to>质量标记</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>质量标记</from>
+      <to>全量关联表</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>质量标记</from>
+      <to>仅分析可用</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>仅分析可用</from>
+      <to>江苏分析视图</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <step>
+    <name>关联表输入</name>
+    <type>CsvInput</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <cluster_schema />
+    <GUI>
+      <xloc>80</xloc>
+      <yloc>70</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <filename>${Internal.Transformation.Filename.Directory}/../data/input/school_major.csv</filename>
+    <filename_field />
+    <rownum_field />
+    <include_filename>N</include_filename>
+    <separator>,</separator>
+    <enclosure>"</enclosure>
+    <header>Y</header>
+    <buffer_size>50000</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <add_filename_result>N</add_filename_result>
+    <parallel>N</parallel>
+    <newline_possible>Y</newline_possible>
+    <encoding>UTF-8</encoding>
+    <fields>
+      <field>
+        <name>school_name</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>major_name</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>major_code</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>moe_school_id</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>data_year</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>relation_type</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>relation_note</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>source_url</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>collected_at</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>raw_file</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>year_basis</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+    </fields>
+  </step>
+  <step>
+    <name>学校表输入</name>
+    <type>CsvInput</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <cluster_schema />
+    <GUI>
+      <xloc>335</xloc>
+      <yloc>70</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <filename>${Internal.Transformation.Filename.Directory}/../data/input/schools.csv</filename>
+    <filename_field />
+    <rownum_field />
+    <include_filename>N</include_filename>
+    <separator>,</separator>
+    <enclosure>"</enclosure>
+    <header>Y</header>
+    <buffer_size>50000</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <add_filename_result>N</add_filename_result>
+    <parallel>N</parallel>
+    <newline_possible>Y</newline_possible>
+    <encoding>UTF-8</encoding>
+    <fields>
+      <field>
+        <name>school_name</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>moe_school_id</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>province</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>city</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>level</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>source_url</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>collected_at</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+    </fields>
+  </step>
+  <step>
+    <name>专业表输入</name>
+    <type>CsvInput</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <cluster_schema />
+    <GUI>
+      <xloc>590</xloc>
+      <yloc>70</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <filename>${Internal.Transformation.Filename.Directory}/../data/input/majors.csv</filename>
+    <filename_field />
+    <rownum_field />
+    <include_filename>N</include_filename>
+    <separator>,</separator>
+    <enclosure>"</enclosure>
+    <header>Y</header>
+    <buffer_size>50000</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <add_filename_result>N</add_filename_result>
+    <parallel>N</parallel>
+    <newline_possible>Y</newline_possible>
+    <encoding>UTF-8</encoding>
+    <fields>
+      <field>
+        <name>major_code</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>major_name</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>discipline</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>major_category</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>study_years</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>degree_category</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>catalog_year</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>source_url</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+    </fields>
+  </step>
+  <step>
+    <name>来源表输入</name>
+    <type>CsvInput</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <cluster_schema />
+    <GUI>
+      <xloc>845</xloc>
+      <yloc>70</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <filename>${Internal.Transformation.Filename.Directory}/../data/input/sources.csv</filename>
+    <filename_field />
+    <rownum_field />
+    <include_filename>N</include_filename>
+    <separator>,</separator>
+    <enclosure>"</enclosure>
+    <header>Y</header>
+    <buffer_size>50000</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <add_filename_result>N</add_filename_result>
+    <parallel>N</parallel>
+    <newline_possible>Y</newline_possible>
+    <encoding>UTF-8</encoding>
+    <fields>
+      <field>
+        <name>source_url</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>source_title</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>publisher</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>published_year</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>raw_file</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>fetched_at</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>http_status</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>note</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group>,</group>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+    </fields>
+  </step>
+  <step>
+    <name>学校查找</name>
+    <type>StreamLookup</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <cluster_schema />
+    <GUI>
+      <xloc>335</xloc>
+      <yloc>365</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <from>学校规范</from>
+    <input_sorted>N</input_sorted>
+    <preserve_memory>N</preserve_memory>
+    <sorted_list>N</sorted_list>
+    <integer_pair>N</integer_pair>
+    <lookup>
+      <key>
+        <name>moe_school_id</name>
+        <field>moe_school_id</field>
+      </key>
+      <value>
+        <name>school_name</name>
+        <rename>school_name_ref</rename>
+        <default />
+        <type>String</type>
+      </value>
+      <value>
+        <name>province</name>
+        <rename>province</rename>
+        <default />
+        <type>String</type>
+      </value>
+      <value>
+        <name>city</name>
+        <rename>city</rename>
+        <default />
+        <type>String</type>
+      </value>
+      <value>
+        <name>level</name>
+        <rename>school_level</rename>
+        <default />
+        <type>String</type>
+      </value>
+      <value>
+        <name>city_short</name>
+        <rename>city_short</rename>
+        <default />
+        <type>String</type>
+      </value>
+    </lookup>
+  </step>
+  <step>
+    <name>专业查找</name>
+    <type>StreamLookup</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <cluster_schema />
+    <GUI>
+      <xloc>590</xloc>
+      <yloc>365</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <from>专业规范</from>
+    <input_sorted>N</input_sorted>
+    <preserve_memory>N</preserve_memory>
+    <sorted_list>N</sorted_list>
+    <integer_pair>N</integer_pair>
+    <lookup>
+      <key>
+        <name>major_code</name>
+        <field>major_code</field>
+      </key>
+      <value>
+        <name>major_name</name>
+        <rename>major_name_ref</rename>
+        <default />
+        <type>String</type>
+      </value>
+      <value>
+        <name>discipline</name>
+        <rename>discipline</rename>
+        <default />
+        <type>String</type>
+      </value>
+      <value>
+        <name>major_category</name>
+        <rename>major_category</rename>
+        <default />
+        <type>String</type>
+      </value>
+      <value>
+        <name>degree_category</name>
+        <rename>degree_category</rename>
+        <default />
+        <type>String</type>
+      </value>
+      <value>
+        <name>catalog_year</name>
+        <rename>catalog_year</rename>
+        <default />
+        <type>String</type>
+      </value>
+    </lookup>
+  </step>
+  <step>
+    <name>来源查找</name>
+    <type>StreamLookup</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <cluster_schema />
+    <GUI>
+      <xloc>845</xloc>
+      <yloc>365</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <from>来源规范</from>
+    <input_sorted>N</input_sorted>
+    <preserve_memory>N</preserve_memory>
+    <sorted_list>N</sorted_list>
+    <integer_pair>N</integer_pair>
+    <lookup>
+      <key>
+        <name>source_url</name>
+        <field>source_url</field>
+      </key>
+      <value>
+        <name>source_title</name>
+        <rename>source_title</rename>
+        <default />
+        <type>String</type>
+      </value>
+      <value>
+        <name>publisher</name>
+        <rename>publisher</rename>
+        <default />
+        <type>String</type>
+      </value>
+      <value>
+        <name>raw_file</name>
+        <rename>source_raw_file</rename>
+        <default />
+        <type>String</type>
+      </value>
+      <value>
+        <name>fetched_at</name>
+        <rename>fetched_at</rename>
+        <default />
+        <type>String</type>
+      </value>
+    </lookup>
+  </step>
+  <step>
+    <name>关联键规范</name>
+    <type>ScriptValueMod</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <GUI>
+      <xloc>80</xloc>
+      <yloc>210</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>清洗规则</jsScript_name>
+        <jsScript_script>
+function norm(x){return (x==null?'':String(x)).replace(/[\u200b-\u200f\u2028\u2029\ufeff]/g,'').replace(/[\s\u3000]+/g,' ').replace(/^ | $/g,'');}
+function flag(x){return x?'True':'False';}
+function school(x){return norm(x).replace(/\(/g,'（').replace(/\)/g,'）');}
+function dateText(x){var y=norm(x).replace('T',' ');return /^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(y)?y:'';}
+function integer(x){return /^\d+$/.test(norm(x))?String(parseInt(x,10)):'';}
+
+school_name=school(school_name);
+major_name=norm(major_name);
+major_code=norm(major_code);
+moe_school_id=norm(moe_school_id);
+data_year=norm(data_year);
+collected_at=dateText(collected_at);
+source_url=norm(source_url);
+</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>school_name</name>
+        <rename>school_name</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+      <field>
+        <name>major_name</name>
+        <rename>major_name</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+      <field>
+        <name>major_code</name>
+        <rename>major_code</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+      <field>
+        <name>moe_school_id</name>
+        <rename>moe_school_id</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+      <field>
+        <name>data_year</name>
+        <rename>data_year</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+      <field>
+        <name>collected_at</name>
+        <rename>collected_at</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+      <field>
+        <name>source_url</name>
+        <rename>source_url</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+    </fields>
+  </step>
+  <step>
+    <name>学校规范</name>
+    <type>ScriptValueMod</type>
+    <description />
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <GUI>
+      <xloc>335</xloc>
+      <yloc>210</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>清洗规则</jsScript_name>
+        <jsScript_script>
+function norm(x){return (x==null?'':String(x)).replace(/[\u200b-\u200f\u2028\u2029\ufeff]/g,'').replace(/[\s\u3000]+/g,' ').replace(/^ | $/g,'');}
+function flag(x){return x?'True':'False';}
+function school(x){return norm(x).replace(/\(/g,'（').replace(/\)/g,'）');}
+function dateText(x){var y=norm(x).replace('T',' ');return /^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(y)?y:'';}
+function integer(x){return /^\d+$/.test(norm(x))?String(parseInt(x,10)):'';}
+
+school_name=school(school_name);province=norm(province);city=norm(city);level=norm(level);
+moe_school_id=norm(moe_school_id);collected_at=dateText(collected_at);
+var province_short=province.replace(/(省|市|自治区)$/,'');
+var city_short=city.replace(/(市|地区|自治州|盟)$/,'');
+var id_province_code=moe_school_id.substr(2,2);
+var id_valid=flag(/^4132\d{6}$/.test(moe_school_id));
+var id_province_match=flag(id_province_code=='32' &amp;&amp; province=='江苏省');
+</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>province_short</name>
+        <rename>province_short</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>city_short</name>
+        <rename>city_short</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>id_province_code</name>
+        <rename>id_province_code</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>id_valid</name>
+        <rename>id_valid</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>id_province_match</name>
+        <rename>id_province_match</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>school_name</name>
+        <rename>school_name</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+      <field>
+        <name>province</name>
+        <rename>province</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+      <field>
+        <name>city</name>
+        <rename>city</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+      <field>
+        <name>level</name>
+        <rename>level</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+      <field>
+        <name>moe_school_id</name>
+        <rename>moe_school_id</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+      <field>
+        <name>collected_at</name>
+        <rename>collected_at</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+    </fields>
+  </step>
+  <step>
+    <name>专业规范</name>
+    <type>ScriptValueMod</type>
+    <description />
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <GUI>
+      <xloc>590</xloc>
+      <yloc>210</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>清洗规则</jsScript_name>
+        <jsScript_script>
+function norm(x){return (x==null?'':String(x)).replace(/[\u200b-\u200f\u2028\u2029\ufeff]/g,'').replace(/[\s\u3000]+/g,' ').replace(/^ | $/g,'');}
+function flag(x){return x?'True':'False';}
+function school(x){return norm(x).replace(/\(/g,'（').replace(/\)/g,'）');}
+function dateText(x){var y=norm(x).replace('T',' ');return /^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(y)?y:'';}
+function integer(x){return /^\d+$/.test(norm(x))?String(parseInt(x,10)):'';}
+
+major_code=norm(major_code);major_name=norm(major_name);discipline=norm(discipline);
+major_category=norm(major_category);study_years=norm(study_years);
+catalog_year=integer(catalog_year);
+var code_body=major_code.substr(0,6),code_suffix=major_code.substr(6)||'无';
+var is_special=flag(/T/.test(code_suffix)),is_state_controlled=flag(/K/.test(code_suffix));
+var code_valid=flag(/^\d{6}[TK]{0,2}$/.test(major_code));
+var discipline_valid=flag(/^(哲学|经济学|法学|教育学|文学|历史学|理学|工学|农学|医学|管理学|艺术学)$/.test(discipline));
+var deg=norm(degree_category).split(/\s*\/\s*/);
+var degree_primary=deg.shift(),degree_alt=deg.join('|');
+var study_years_status=study_years?'provided':'missing_source';
+</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>code_body</name>
+        <rename>code_body</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>code_suffix</name>
+        <rename>code_suffix</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>is_special</name>
+        <rename>is_special</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>is_state_controlled</name>
+        <rename>is_state_controlled</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>code_valid</name>
+        <rename>code_valid</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>discipline_valid</name>
+        <rename>discipline_valid</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>degree_primary</name>
+        <rename>degree_primary</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>degree_alt</name>
+        <rename>degree_alt</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>study_years_status</name>
+        <rename>study_years_status</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>major_code</name>
+        <rename>major_code</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+      <field>
+        <name>major_name</name>
+        <rename>major_name</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+      <field>
+        <name>discipline</name>
+        <rename>discipline</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+      <field>
+        <name>major_category</name>
+        <rename>major_category</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+      <field>
+        <name>study_years</name>
+        <rename>study_years</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+      <field>
+        <name>catalog_year</name>
+        <rename>catalog_year</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+    </fields>
+  </step>
+  <step>
+    <name>来源规范</name>
+    <type>ScriptValueMod</type>
+    <description />
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <GUI>
+      <xloc>845</xloc>
+      <yloc>210</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>清洗规则</jsScript_name>
+        <jsScript_script>
+function norm(x){return (x==null?'':String(x)).replace(/[\u200b-\u200f\u2028\u2029\ufeff]/g,'').replace(/[\s\u3000]+/g,' ').replace(/^ | $/g,'');}
+function flag(x){return x?'True':'False';}
+function school(x){return norm(x).replace(/\(/g,'（').replace(/\)/g,'）');}
+function dateText(x){var y=norm(x).replace('T',' ');return /^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(y)?y:'';}
+function integer(x){return /^\d+$/.test(norm(x))?String(parseInt(x,10)):'';}
+
+publisher=norm(publisher);source_title=norm(source_title);note=norm(note);raw_file=norm(raw_file);
+source_url=norm(source_url);published_year=integer(published_year);http_status=integer(http_status);fetched_at=dateText(fetched_at);
+var publisher_std=publisher=='中华人民共和国教育部'?'教育部':(publisher=='教育部学生服务与素质发展中心（阳光高考）'?'阳光高考（教育部学生服务与素质发展中心）':publisher);
+var source_type=/hudong.moe.gov.cn/.test(source_url)?'教育部名单接口':(/moe.gov.cn.*\.pdf$/.test(source_url)?'教育部目录PDF':(/listzyjs/.test(source_url)?'阳光高考专业介绍页':(/schoolInfoMain/.test(source_url)?'阳光高考院校详情页':'其他')));
+var filePath=getVariable('Internal.Transformation.Filename.Directory','')+'/../data/'+raw_file;
+var raw_file_exists=flag(Packages.org.pentaho.di.core.vfs.KettleVFS.getFileObject(filePath).exists());
+</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>publisher_std</name>
+        <rename>publisher_std</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>source_type</name>
+        <rename>source_type</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>raw_file_exists</name>
+        <rename>raw_file_exists</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>publisher</name>
+        <rename>publisher</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+      <field>
+        <name>source_title</name>
+        <rename>source_title</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+      <field>
+        <name>note</name>
+        <rename>note</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+      <field>
+        <name>raw_file</name>
+        <rename>raw_file</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+      <field>
+        <name>source_url</name>
+        <rename>source_url</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+      <field>
+        <name>published_year</name>
+        <rename>published_year</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+      <field>
+        <name>http_status</name>
+        <rename>http_status</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+      <field>
+        <name>fetched_at</name>
+        <rename>fetched_at</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>Y</replace>
+      </field>
+    </fields>
+  </step>
+  <step>
+    <name>学校清洗表</name>
+    <type>TextFileOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <cluster_schema />
+    <GUI>
+      <xloc>450</xloc>
+      <yloc>260</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <separator>,</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>DOS</format>
+    <compression>None</compression>
+    <encoding>UTF-8</encoding>
+    <create_parent_folder>Y</create_parent_folder>
+    <fileNameInField>N</fileNameInField>
+    <file>
+      <name>${Internal.Transformation.Filename.Directory}/../data/processed/schools_clean</name>
+      <extention>csv</extention>
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <servlet_output>N</servlet_output>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+    </file>
+    <fields>
+      <field>
+        <name>school_name</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>moe_school_id</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>province</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>province_short</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>city</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>city_short</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>level</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>id_province_code</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>id_valid</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>id_province_match</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>source_url</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>collected_at</name>
+        <type>String</type>
+      </field>
+    </fields>
+  </step>
+  <step>
+    <name>专业清洗表</name>
+    <type>TextFileOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <cluster_schema />
+    <GUI>
+      <xloc>705</xloc>
+      <yloc>260</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <separator>,</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>DOS</format>
+    <compression>None</compression>
+    <encoding>UTF-8</encoding>
+    <create_parent_folder>Y</create_parent_folder>
+    <fileNameInField>N</fileNameInField>
+    <file>
+      <name>${Internal.Transformation.Filename.Directory}/../data/processed/majors_clean</name>
+      <extention>csv</extention>
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <servlet_output>N</servlet_output>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+    </file>
+    <fields>
+      <field>
+        <name>major_code</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>code_body</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>code_suffix</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>is_special</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>is_state_controlled</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>code_valid</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>major_name</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>discipline</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>discipline_valid</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>major_category</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>study_years</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>study_years_status</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>degree_category</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>degree_primary</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>degree_alt</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>catalog_year</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>source_url</name>
+        <type>String</type>
+      </field>
+    </fields>
+  </step>
+  <step>
+    <name>来源清洗表</name>
+    <type>TextFileOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <cluster_schema />
+    <GUI>
+      <xloc>960</xloc>
+      <yloc>260</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <separator>,</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>DOS</format>
+    <compression>None</compression>
+    <encoding>UTF-8</encoding>
+    <create_parent_folder>Y</create_parent_folder>
+    <fileNameInField>N</fileNameInField>
+    <file>
+      <name>${Internal.Transformation.Filename.Directory}/../data/processed/sources_clean</name>
+      <extention>csv</extention>
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <servlet_output>N</servlet_output>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+    </file>
+    <fields>
+      <field>
+        <name>source_type</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>publisher_std</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>publisher</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>source_title</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>source_url</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>published_year</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>http_status</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>fetched_at</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>raw_file</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>raw_file_exists</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>note</name>
+        <type>String</type>
+      </field>
+    </fields>
+  </step>
+  <step>
+    <name>质量标记</name>
+    <type>ScriptValueMod</type>
+    <description />
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <GUI>
+      <xloc>845</xloc>
+      <yloc>490</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>清洗规则</jsScript_name>
+        <jsScript_script>
+function norm(x){return (x==null?'':String(x)).replace(/[\u200b-\u200f\u2028\u2029\ufeff]/g,'').replace(/[\s\u3000]+/g,' ').replace(/^ | $/g,'');}
+function flag(x){return x?'True':'False';}
+function school(x){return norm(x).replace(/\(/g,'（').replace(/\)/g,'）');}
+function dateText(x){var y=norm(x).replace('T',' ');return /^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(y)?y:'';}
+function integer(x){return /^\d+$/.test(norm(x))?String(parseInt(x,10)):'';}
+
+var code_level=/^\d{6}[TK]{0,2}$/.test(norm(major_code))?'专业(major)':(/^\d{4}$/.test(norm(major_code))?'专业类(major_category)':'未匹配(unmatched)');
+var id_valid=flag(/^\d{10}$/.test(norm(moe_school_id)));
+var in_schools=flag(norm(school_name_ref)!=''),in_majors=flag(norm(major_name_ref)!='' &amp;&amp; code_level=='专业(major)');
+var is_vocational=flag(/高职专科/.test(norm(relation_note)));
+var data_year_verified=flag(norm(year_basis)=='source_verified' &amp;&amp; norm(data_year)!='');
+var analysis_ready=flag(in_schools=='True' &amp;&amp; in_majors=='True' &amp;&amp; is_vocational=='False' &amp;&amp; norm(source_title)!='');
+</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>code_level</name>
+        <rename>code_level</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>id_valid</name>
+        <rename>id_valid</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>in_schools</name>
+        <rename>in_schools</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>in_majors</name>
+        <rename>in_majors</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>is_vocational</name>
+        <rename>is_vocational</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>data_year_verified</name>
+        <rename>data_year_verified</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>analysis_ready</name>
+        <rename>analysis_ready</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+    </fields>
+  </step>
+  <step>
+    <name>全量关联表</name>
+    <type>TextFileOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <cluster_schema />
+    <GUI>
+      <xloc>1030</xloc>
+      <yloc>490</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <separator>,</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>DOS</format>
+    <compression>None</compression>
+    <encoding>UTF-8</encoding>
+    <create_parent_folder>Y</create_parent_folder>
+    <fileNameInField>N</fileNameInField>
+    <file>
+      <name>${Internal.Transformation.Filename.Directory}/../data/processed/school_major_clean</name>
+      <extention>csv</extention>
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <servlet_output>N</servlet_output>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+    </file>
+    <fields>
+      <field>
+        <name>school_name</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>major_name</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>major_code</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>code_level</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>moe_school_id</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>id_valid</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>in_schools</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>in_majors</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>is_vocational</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>analysis_ready</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>data_year</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>year_basis</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>data_year_verified</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>relation_type</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>relation_note</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>source_url</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>collected_at</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>raw_file</name>
+        <type>String</type>
+      </field>
+    </fields>
+  </step>
+  <step>
+    <name>仅分析可用</name>
+    <type>ScriptValueMod</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <GUI>
+      <xloc>590</xloc>
+      <yloc>490</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>清洗规则</jsScript_name>
+        <jsScript_script>if (String(analysis_ready)!='True') trans_Status=SKIP_TRANSFORMATION; else trans_Status=CONTINUE_TRANSFORMATION;</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields />
+  </step>
+  <step>
+    <name>江苏分析视图</name>
+    <type>TextFileOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <cluster_schema />
+    <GUI>
+      <xloc>335</xloc>
+      <yloc>490</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <separator>,</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>DOS</format>
+    <compression>None</compression>
+    <encoding>UTF-8</encoding>
+    <create_parent_folder>Y</create_parent_folder>
+    <fileNameInField>N</fileNameInField>
+    <file>
+      <name>${Internal.Transformation.Filename.Directory}/../data/processed/school_major_分析视图</name>
+      <extention>csv</extention>
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <servlet_output>N</servlet_output>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+    </file>
+    <fields>
+      <field>
+        <name>school_name</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>major_name</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>major_code</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>code_level</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>moe_school_id</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>id_valid</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>in_schools</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>in_majors</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>is_vocational</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>analysis_ready</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>data_year</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>year_basis</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>data_year_verified</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>relation_type</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>relation_note</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>source_url</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>collected_at</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>raw_file</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>city_short</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>discipline</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>major_category</name>
+        <type>String</type>
+      </field>
+      <field>
+        <name>source_title</name>
+        <type>String</type>
+      </field>
+    </fields>
+  </step>
+</transformation>

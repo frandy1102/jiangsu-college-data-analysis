@@ -1,0 +1,17 @@
+{
+  "database": "course_js_majors",
+  "counts": {
+    "schools": 84,
+    "majors": 840,
+    "sources": 312,
+    "school_major": 3347
+  },
+  "analysis_ready": 3001,
+  "join_counts": {
+    "schools": 3303,
+    "majors": 3090,
+    "sources": 3347
+  },
+  "passed": true,
+  "agent_candidates_applied": false
+}

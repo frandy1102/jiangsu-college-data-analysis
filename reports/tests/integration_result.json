@@ -1,0 +1,46 @@
+{
+  "tested_at": "2026-12-18T22:57:11.706814+08:00",
+  "checks": {
+    "raw_clean_count_preservation": true,
+    "kettle_subset": true,
+    "year_status": true,
+    "evidence": true,
+    "lookup_fields": true,
+    "analysis_and_view": true,
+    "map_coverage": true,
+    "quality_view": true,
+    "empty_filter_safe": true,
+    "missing_input_reports_error": true,
+    "quality_inputs": true
+  },
+  "passed": true,
+  "raw_counts": {
+    "schools": 84,
+    "majors": 840,
+    "school_major": 3347,
+    "sources": 312
+  },
+  "clean_counts": {
+    "schools": 84,
+    "majors": 840,
+    "school_major": 3347,
+    "sources": 312
+  },
+  "mysql": {
+    "status": "not_checked",
+    "note": "独立核验请使用 05_数据库存储/verify_sql.py"
+  },
+  "timing_seconds": {
+    "dashboard_data_load": 0.0434,
+    "entire_read_only_audit": 0.2128
+  },
+  "input_sha256": {
+    "delivery_schools": "a35bb7514da9bef11e523264e74b128b5ae7cc516cc620eed67fbb8f39910177",
+    "delivery_majors": "d39daeb2cbc7c1a6f92f04c41b5ff9e18c28605cbbf5ca38380975b3f06ddb46",
+    "delivery_relation": "1ba02216b0cdc8a0e29b69559fe54e09eb5ea41d747478632f080b5b61be1507",
+    "delivery_sources": "c314c87744bc93455d5f864c7e57c99ae0dbc716bfa71b978a9480382a3cbd53",
+    "analysis_view": "986d5a3087ca0198dfb0a4e7ed136e098711ff888c9523228af1e5446078f533",
+    "national_summary": "e2f15bfcad7f2fa0f01647451b307a0ecd6165c82cd8b90a581c41cc2fabc55e"
+  },
+  "scope_limit": "本测试复核文件与展示逻辑，不连接数据库；未重新访问阳光高考、未重跑网络采集或消息系统。"
+}
